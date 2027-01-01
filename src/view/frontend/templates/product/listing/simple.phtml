@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductPriceCalculation\Block\Product\Renderer\Listing\Simple;
+use Magento\Framework\Escaper;
+
+/** @var Simple $block */
+/** @var Escaper $escaper */
+
+$product = $block->getListProduct();
+?>
+<?php if ($product !== null): ?>
+    <div hidden
+         data-price-calculation-product="<?= (int)$product->getId() ?>"
+         data-price-calculation-prices="<?= $escaper->escapeHtmlAttr($block->getPriceConfigJson()) ?>"></div>
+<?php endif; ?>
