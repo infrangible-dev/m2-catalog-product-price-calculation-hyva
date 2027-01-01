@@ -72,6 +72,7 @@ class ProductPrices extends Template
         }
 
         try {
+            /** @var AbstractRenderer $renderer */
             $renderer = $this->getLayout()->createBlock(
                 $product->getTypeId() === 'bundle' ? Bundle::class : Simple::class,
                 '',
@@ -83,6 +84,6 @@ class ProductPrices extends Template
             return '';
         }
 
-        return $renderer instanceof AbstractRenderer ? $renderer->getPriceConfigJson() : '';
+        return $renderer->getPriceConfigJson();
     }
 }
